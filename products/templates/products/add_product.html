@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %} <-- Add this line to use the |add_class filter
+
+{% block title %}Add-product{% endblock %}
+
+{% block content %}
+<div class="bg-[#0f172a] min-h-screen text-white flex items-center justify-center py-10">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-xl w-full max-w-lg">
+        <h1 class="text-3xl font-extrabold mb-8 text-center text-green-400">Add New Product</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            {% with input_classes="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 placeholder-gray-400 text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" %}
+
+            <h2 class="text-xl font-semibold text-gray-200 mb-4">Product Details</h2>
+            {% for field in form %}
+                <div class="space-y-1">
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-300">
+                        {{ field.label }}
+                        {% if field.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+
+                    {% if field.field.widget.input_type == 'checkbox' %}
+                        <div class="flex items-center space-x-2">
+                            {{ field|add_class:"h-4 w-4 text-green-600 focus:ring-green-500 border-gray-600 rounded" }}
+                            <span class="text-sm text-gray-400">{{ field.help_text|default:'' }}</span>
+                        </div>
+                    {% elif field.field.widget.input_type == 'textarea' %}
+                        {{ field|add_class:input_classes|attr:"rows:4" }}
+                    {% else %}
+                        {{ field|add_class:input_classes }}
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="text-sm text-red-400 mt-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <h2 class="text-xl font-semibold text-gray-200 pt-4 border-t border-gray-700">Upload Images</h2>
+            {{ formset.management_form }}
+            {% for f in formset %}
+                <div class="border border-gray-700 p-4 rounded-lg bg-gray-700 space-y-3">
+                    <h3 class="text-base font-medium text-gray-300">Image #{{ forloop.counter }}</h3>
+
+                    {% for field in f %}
+                        <div class="space-y-1">
+                            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-400">
+                                {{ field.label }}
+                            </label>
+
+                            {% if field.field.widget.input_type == 'file' %}
+                                {{ field|add_class:"w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-500 file:text-white hover:file:bg-green-600" }}
+                            {% else %}
+                                {{ field }}
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <p class="text-sm text-red-400 mt-1">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-green-500 hover:bg-green-600 py-3 rounded-lg text-lg font-semibold transition duration-200 shadow-md mt-6">
+                Save Product
+            </button>
+
+            {% endwith %}
+
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="{% url 'farmer_dashboard' %}" class="text-blue-400 hover:text-blue-300 transition duration-200">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

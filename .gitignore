@@ -1,0 +1,6 @@
+.venv/
+/media
+/static
+db.sqlite3
+/staticfiles
+.idea/

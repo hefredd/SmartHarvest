@@ -1,0 +1,53 @@
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-700/60">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <a href="{% url 'home' %}" class="text-lg font-semibold tracking-tight text-gray-100 flex items-center gap-2">
+        <span
+          class="bg-emerald-600 text-white w-6 h-6 flex items-center justify-center rounded text-xs font-bold">S</span>
+        SmartHarvest
+      </a>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+      <a href="{% url 'product_list' %}" class="hover:text-gray-100 transition-colors">Marketplace</a>
+      <a href="{% url 'vendor_list' %}" class="hover:text-gray-100 transition-colors">Farmers</a>
+      <a href="{% url 'wholesale:home' %}" class="hover:text-gray-100 transition-colors">Wholesale</a>
+      <a href="{% url 'logistics:home' %}" class="hover:text-gray-100 transition-colors">Logistics</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-4">
+      <div class="relative hidden sm:block">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+        <input type="text" placeholder="Search produce..."
+          class="pl-9 pr-4 py-1.5 text-sm bg-gray-800/50 border border-transparent focus:bg-gray-800 focus:border-gray-600 focus:ring-0 rounded-full w-48 transition-all placeholder:text-gray-500 text-gray-200">
+      </div>
+      <button class="relative group p-1">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-gray-400 group-hover:text-gray-100 transition-colors"></i>
+        {% with cart_count=request.session.cart|length %}
+          {% if cart_count %}
+            <span id="cart-count" class="absolute top-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border-2 border-gray-900"></span>
+          {% endif %}
+        {% endwith %}
+      </button>
+       {% if user.is_authenticated %}
+    <div class="relative group">
+        <button class="text-sm font-medium text-gray-100 hover:text-emerald-400 transition-colors ml-2 flex items-center gap-1">
+            {{ user.username }}
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute right-0 mt-2 w-48 bg-gray-800 border border-gray-700 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700">Profile</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700">Orders</a>
+            <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700">Logout</a>
+        </div>
+    </div>
+{% else %}
+    <a href="{% url 'login' %}" class="text-sm font-medium text-gray-100 hover:text-emerald-400 transition-colors ml-2">Log in</a>
+{% endif %}
+    </div>
+  </div>
+</header>
